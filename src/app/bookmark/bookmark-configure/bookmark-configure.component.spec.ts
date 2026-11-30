@@ -63,19 +63,19 @@ describe('BookmarkConfigureComponent', () => {
       deferBlockBehavior: DeferBlockBehavior.Manual,
       imports: [BookmarkConfigureComponent, StoreModule.forRoot({})],
       providers: [
-        ...provideTranslateTestingService({
-          de: require('./src/assets/i18n/de.json'),
-          en: require('./src/assets/i18n/en.json')
-        }),
+        provideAppStateServiceMock(),
         provideHttpClient(),
         provideHttpClientTesting(),
-        provideNoopAnimations(),
+        provideMockStore({ initialState: { bookmarks: { search: initialState } } }),
         DialogService,
         UserService,
         WorkspaceService,
         { provide: PermissionService, useValue: { hasPermission: () => of(true) } },
-        provideAppStateServiceMock(),
-        provideMockStore({ initialState: { bookmarks: { search: initialState } } }),
+        provideNoopAnimations(),
+        ...provideTranslateTestingService({
+          de: require('./src/assets/i18n/de.json'),
+          en: require('./src/assets/i18n/en.json')
+        }),
         { provide: ActivatedRoute, useValue: mockActivatedRoute }
       ]
     }).compileComponents()
@@ -587,18 +587,18 @@ describe('BookmarkConfigureComponent - no permission testcase', () => {
     await TestBed.configureTestingModule({
       imports: [BookmarkConfigureComponent, LetDirective, StoreModule.forRoot({})],
       providers: [
-        ...provideTranslateTestingService({
-          de: require('./src/assets/i18n/de.json'),
-          en: require('./src/assets/i18n/en.json')
-        }),
+        provideAppStateServiceMock(),
         DialogService,
         UserService,
         WorkspaceService,
         { provide: PermissionService, useValue: { hasPermission: () => of(true) } },
-        provideAppStateServiceMock(),
-        provideHttpClientTesting(),
         provideHttpClient(),
+        provideHttpClientTesting(),
         provideMockStore({ initialState: { bookmarks: { search: initialState } } }),
+        ...provideTranslateTestingService({
+          de: require('./src/assets/i18n/de.json'),
+          en: require('./src/assets/i18n/en.json')
+        }),
         { provide: ActivatedRoute, useValue: mockActivatedRoute }
       ]
     }).compileComponents()

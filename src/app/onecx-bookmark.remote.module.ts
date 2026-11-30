@@ -57,14 +57,14 @@ effectProvidersForWorkaround.forEach((p) => (p.ɵprov.providedIn = null))
       const initializerFn = initializeRouter(inject(Router), inject(AppStateService))
       return initializerFn()
     }),
-    provideTranslationPathFromMeta(import.meta.url, 'assets/i18n/'),
+    provideHttpClient(withInterceptorsFromDi()),
+    providePermissionService(),
     provideTranslateService({
       defaultLanguage: 'en',
       loader: provideTranslateLoader(OnecxTranslateLoader),
       missingTranslationHandler: provideMissingTranslationHandler(MultiLanguageMissingTranslationHandler)
     }),
-    providePermissionService(),
-    provideHttpClient(withInterceptorsFromDi())
+    provideTranslationPathFromMeta(import.meta.url, 'assets/i18n/')
   ]
 })
 export class OneCXBookmarkModule implements DoBootstrap {

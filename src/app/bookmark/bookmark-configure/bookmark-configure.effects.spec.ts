@@ -91,15 +91,11 @@ describe('BookmarkConfigureEffects', () => {
     await TestBed.configureTestingModule({
       imports: [AngularAcceleratorModule],
       providers: [
-        ...provideTranslateTestingService({
-          de: require('./src/assets/i18n/de.json'),
-          en: require('./src/assets/i18n/en.json')
-        }),
+        AppStateService,
+        BookmarkConfigureEffects,
+        provideAppStateServiceMock(),
         provideHttpClient(),
         provideHttpClientTesting(),
-        BookmarkConfigureEffects,
-        AppStateService,
-        provideAppStateServiceMock(),
         provideMockActions(() => actions$),
         provideMockStore({
           initialState: {
@@ -108,6 +104,10 @@ describe('BookmarkConfigureEffects', () => {
               overview: overviewInitialState
             }
           }
+        }),
+        ...provideTranslateTestingService({
+          de: require('./src/assets/i18n/de.json'),
+          en: require('./src/assets/i18n/en.json')
         }),
         { provide: BookmarksInternalAPIService, useValue: bookmarksServiceMock },
         { provide: BookmarkExportImportAPIService, useValue: eximServiceMock },

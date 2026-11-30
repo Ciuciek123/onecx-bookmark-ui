@@ -62,14 +62,14 @@ describe('BookmarkImageComponent', () => {
     await TestBed.configureTestingModule({
       imports: [BookmarkImageComponent],
       providers: [
+        AppStateService,
+        provideAppStateServiceMock(),
+        provideHttpClient(),
+        provideHttpClientTesting(),
         ...provideTranslateTestingService({
           de: require('./src/assets/i18n/de.json'),
           en: require('./src/assets/i18n/en.json')
-        }),
-        provideHttpClient(),
-        provideHttpClientTesting(),
-        AppStateService,
-        provideAppStateServiceMock()
+        })
       ]
     }).compileComponents()
 

@@ -67,18 +67,18 @@ describe('BookmarkDetailComponent', () => {
     await TestBed.configureTestingModule({
       imports: [BookmarkDetailComponent, FormsModule, ReactiveFormsModule, NoopAnimationsModule],
       providers: [
+        AppStateService,
+        BreadcrumbService,
+        provideAlwaysGrantPermissionChecker(),
+        provideAppStateServiceMock(),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideMockStore({ initialState: {} }),
         ...provideTranslateTestingService({
           de: require('./src/assets/i18n/de.json'),
           en: require('./src/assets/i18n/en.json')
         }),
-        BreadcrumbService,
         UserService,
-        provideAlwaysGrantPermissionChecker(),
-        provideHttpClient(),
-        provideHttpClientTesting(),
-        AppStateService,
-        provideAppStateServiceMock(),
-        provideMockStore({ initialState: {} }),
         { provide: ActivatedRoute, useValue: mockActivatedRoute }
       ]
     }).compileComponents()

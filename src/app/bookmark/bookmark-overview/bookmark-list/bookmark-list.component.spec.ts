@@ -43,13 +43,13 @@ describe('BookmarkListComponent', () => {
     await TestBed.configureTestingModule({
       imports: [BookmarkListComponent],
       providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
         provideNoopAnimations(),
         ...provideTranslateTestingService({
           de: require('./src/assets/i18n/de.json'),
           en: require('./src/assets/i18n/en.json')
         }),
-        provideHttpClient(),
-        provideHttpClientTesting(),
         {
           provide: Router,
           useValue: {

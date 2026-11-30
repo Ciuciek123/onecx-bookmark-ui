@@ -12,13 +12,12 @@ describe('AppComponent', () => {
     await TestBed.configureTestingModule({
       imports: [AppComponent, AngularAcceleratorModule],
       providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
         ...provideTranslateTestingService({
           de: require('./src/assets/i18n/de.json'),
           en: require('./src/assets/i18n/en.json')
-        }),
-        // { provide: AuthService, useClass: DisabledAuthService },
-        provideHttpClient(),
-        provideHttpClientTesting()
+        })
       ]
     }).compileComponents()
   })

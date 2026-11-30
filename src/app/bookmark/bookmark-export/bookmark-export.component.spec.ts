@@ -15,12 +15,12 @@ describe('BookmarkExportComponent', () => {
     await TestBed.configureTestingModule({
       imports: [BookmarkExportComponent],
       providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
         ...provideTranslateTestingService({
           de: require('./src/assets/i18n/de.json'),
           en: require('./src/assets/i18n/en.json')
-        }),
-        provideHttpClient(),
-        provideHttpClientTesting()
+        })
       ]
     }).compileComponents()
 

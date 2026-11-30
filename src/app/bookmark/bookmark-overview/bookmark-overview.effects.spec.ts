@@ -32,16 +32,16 @@ describe('BookmarkOverviewEffects', () => {
     await TestBed.configureTestingModule({
       imports: [RouterModule.forRoot([]), AngularAcceleratorModule],
       providers: [
+        AppStateService,
+        BookmarkOverviewEffects,
+        provideAppStateServiceMock(),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideMockActions(() => actions$),
         ...provideTranslateTestingService({
           de: require('./src/assets/i18n/de.json'),
           en: require('./src/assets/i18n/en.json')
         }),
-        provideHttpClient(),
-        provideHttpClientTesting(),
-        BookmarkOverviewEffects,
-        AppStateService,
-        provideAppStateServiceMock(),
-        provideMockActions(() => actions$),
         { provide: BookmarksInternalAPIService, useValue: bookmarksServiceMock },
         { provide: PortalMessageService, useValue: messageServiceMock }
       ]

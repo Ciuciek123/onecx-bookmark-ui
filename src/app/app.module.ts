@@ -49,7 +49,9 @@ import { metaReducers, reducers } from './app.reducers'
     })
   ],
   providers: [
+    provideHttpClient(withInterceptorsFromDi()),
     providePermissionService(),
+    providePortalDialogService(),
     provideStandaloneProviders(),
     provideThemeConfig(),
     { provide: APP_CONFIG, useValue: environment },
@@ -58,14 +60,12 @@ import { metaReducers, reducers } from './app.reducers'
       useFactory: apiConfigProvider,
       deps: [ConfigurationService, AppStateService]
     },
-    provideTranslationPathFromMeta(import.meta.url, 'assets/i18n/'),
-    provideHttpClient(withInterceptorsFromDi()),
-    providePortalDialogService(),
     provideTranslateService({
       defaultLanguage: 'en',
       loader: provideTranslateLoader(OnecxTranslateLoader),
       missingTranslationHandler: provideMissingTranslationHandler(MultiLanguageMissingTranslationHandler)
-    })
+    }),
+    provideTranslationPathFromMeta(import.meta.url, 'assets/i18n/')
   ]
 })
 export class AppModule {}

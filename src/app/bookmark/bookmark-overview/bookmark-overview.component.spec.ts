@@ -44,13 +44,9 @@ describe('BookmarkOverviewComponent', () => {
     await TestBed.configureTestingModule({
       imports: [BookmarkOverviewComponent, StoreModule.forRoot({})],
       providers: [
-        ...provideTranslateTestingService({
-          de: require('./src/assets/i18n/de.json'),
-          en: require('./src/assets/i18n/en.json')
-        }),
+        provideAppStateServiceMock(),
         provideHttpClient(),
         provideHttpClientTesting(),
-        provideAppStateServiceMock(),
         provideMockStore({
           initialState: {
             bookmarks: {
@@ -59,9 +55,13 @@ describe('BookmarkOverviewComponent', () => {
             }
           }
         }),
+        provideRouter([]),
+        ...provideTranslateTestingService({
+          de: require('./src/assets/i18n/de.json'),
+          en: require('./src/assets/i18n/en.json')
+        }),
         { provide: SlotService, useValue: slotServiceMock },
-        { provide: PermissionService, useValue: { hasPermission: () => of(true) } },
-        provideRouter([])
+        { provide: PermissionService, useValue: { hasPermission: () => of(true) } }
       ]
     }).compileComponents()
 
