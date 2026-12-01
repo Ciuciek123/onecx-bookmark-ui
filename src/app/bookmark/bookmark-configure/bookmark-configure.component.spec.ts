@@ -4,7 +4,6 @@ import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { TestbedHarnessEnvironment } from '@angular/cdk/testing/testbed'
 import { ActivatedRoute, Router } from '@angular/router'
 import { provideNoopAnimations } from '@angular/platform-browser/animations'
-import { LetDirective } from '@ngrx/component'
 import { ofType } from '@ngrx/effects'
 import { Store, StoreModule } from '@ngrx/store'
 import { MockStore, provideMockStore } from '@ngrx/store/testing'
@@ -585,7 +584,7 @@ describe('BookmarkConfigureComponent - no permission testcase', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [BookmarkConfigureComponent, LetDirective, StoreModule.forRoot({})],
+      imports: [BookmarkConfigureComponent, StoreModule.forRoot({})],
       providers: [
         provideAppStateServiceMock(),
         DialogService,

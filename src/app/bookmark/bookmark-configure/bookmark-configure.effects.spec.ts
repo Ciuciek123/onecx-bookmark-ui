@@ -8,7 +8,7 @@ import { MockStore, provideMockStore } from '@ngrx/store/testing'
 import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { AppStateService, PortalMessageService, UserService } from '@onecx/angular-integration-interface'
 import { AppStateServiceMock, provideAppStateServiceMock } from '@onecx/angular-integration-interface/mocks'
-import { AngularAcceleratorModule, PortalDialogService } from '@onecx/angular-accelerator'
+import { PortalDialogService } from '@onecx/angular-accelerator'
 
 import {
   Bookmark,
@@ -89,7 +89,6 @@ describe('BookmarkConfigureEffects', () => {
     }
 
     await TestBed.configureTestingModule({
-      imports: [AngularAcceleratorModule],
       providers: [
         AppStateService,
         BookmarkConfigureEffects,

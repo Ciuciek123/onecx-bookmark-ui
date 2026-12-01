@@ -5,7 +5,6 @@ import { provideTranslateTestingService } from '@onecx/angular-testing'
 
 import { BookmarkDeleteComponent } from './bookmark-delete.component'
 import { Bookmark, BookmarkScope } from 'src/app/shared/generated'
-import { AngularAcceleratorModule } from '@onecx/angular-accelerator'
 
 describe('BookmarkDeleteComponent', () => {
   let component: BookmarkDeleteComponent
@@ -13,7 +12,7 @@ describe('BookmarkDeleteComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [BookmarkDeleteComponent, AngularAcceleratorModule],
+      imports: [BookmarkDeleteComponent],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),

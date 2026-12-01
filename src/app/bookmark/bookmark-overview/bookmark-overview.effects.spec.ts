@@ -8,7 +8,6 @@ import { provideMockActions } from '@ngrx/effects/testing'
 import { AppStateService, PortalMessageService, UserService } from '@onecx/angular-integration-interface'
 import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { AppStateServiceMock, provideAppStateServiceMock } from '@onecx/angular-integration-interface/mocks'
-import { AngularAcceleratorModule } from '@onecx/angular-accelerator'
 
 import { BookmarksInternalAPIService } from 'src/app/shared/generated'
 import { BookmarkOverviewActions } from './bookmark-overview.actions'
@@ -30,7 +29,7 @@ describe('BookmarkOverviewEffects', () => {
     routerMock = { navigate: jest.fn() }
 
     await TestBed.configureTestingModule({
-      imports: [RouterModule.forRoot([]), AngularAcceleratorModule],
+      imports: [RouterModule.forRoot([])],
       providers: [
         AppStateService,
         BookmarkOverviewEffects,

@@ -3,7 +3,7 @@ import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { BehaviorSubject, of, ReplaySubject } from 'rxjs'
 import { TranslateService } from '@ngx-translate/core'
-import { PortalDialogService, AngularAcceleratorModule } from '@onecx/angular-accelerator'
+import { PortalDialogService } from '@onecx/angular-accelerator'
 import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { SLOT_SERVICE, SlotService } from '@onecx/angular-remote-components'
 import {
@@ -84,7 +84,7 @@ describe('OneCXManageBookmarkComponent', () => {
     portalDialogServiceMock = { openDialog: jest.fn().mockReturnValue(of(undefined)) }
 
     await TestBed.configureTestingModule({
-      imports: [AngularAcceleratorModule],
+      imports: [OneCXManageBookmarkComponent],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),

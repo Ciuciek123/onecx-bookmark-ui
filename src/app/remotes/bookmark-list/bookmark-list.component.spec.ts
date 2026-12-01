@@ -4,7 +4,6 @@ import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { TranslateService } from '@ngx-translate/core'
 import { BehaviorSubject, ReplaySubject, of } from 'rxjs'
 
-import { AngularAcceleratorModule } from '@onecx/angular-accelerator'
 import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { SLOT_SERVICE, SlotService } from '@onecx/angular-remote-components'
 import { AppConfigService, UserService } from '@onecx/angular-integration-interface'
@@ -63,7 +62,7 @@ describe('OneCXBookmarkListComponent', () => {
     userServiceMock = { lang$: new BehaviorSubject<string>('en') }
 
     await TestBed.configureTestingModule({
-      imports: [AngularAcceleratorModule],
+      imports: [OneCXBookmarkListComponent],
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),

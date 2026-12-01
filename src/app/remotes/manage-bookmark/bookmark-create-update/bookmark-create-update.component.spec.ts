@@ -2,11 +2,9 @@ import { ComponentFixture, TestBed, fakeAsync, flush, tick } from '@angular/core
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { Validators } from '@angular/forms'
 import { ActivatedRoute } from '@angular/router'
-import { LetDirective } from '@ngrx/component'
 import { TranslateService } from '@ngx-translate/core'
 
 import { BreadcrumbService } from '@onecx/angular-accelerator'
-import { AngularAcceleratorModule } from '@onecx/angular-accelerator'
 import { provideTranslateTestingService } from '@onecx/angular-testing'
 import { UserService } from '@onecx/angular-integration-interface'
 
@@ -34,8 +32,7 @@ describe('BookmarkCreateUpdateComponent', () => {
   const mockActivatedRoute = {}
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [],
-      imports: [AngularAcceleratorModule, LetDirective],
+      imports: [BookmarkCreateUpdateComponent],
       providers: [
         BreadcrumbService,
         provideHttpClientTesting(),
