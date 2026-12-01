@@ -3,7 +3,7 @@ import { ComponentFixture, TestBed, fakeAsync, flush, tick } from '@angular/core
 import { provideHttpClient } from '@angular/common/http'
 import { provideHttpClientTesting } from '@angular/common/http/testing'
 import { FormsModule } from '@angular/forms'
-import { NoopAnimationsModule } from '@angular/platform-browser/animations'
+import { provideNoopAnimations } from '@angular/platform-browser/animations'
 import { ActivatedRoute } from '@angular/router'
 import { provideMockStore } from '@ngrx/store/testing'
 import { of, throwError } from 'rxjs'
@@ -65,7 +65,7 @@ describe('BookmarkDetailComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [BookmarkDetailComponent, NoopAnimationsModule],
+      imports: [BookmarkDetailComponent],
       providers: [
         AppStateService,
         BreadcrumbService,
@@ -74,6 +74,7 @@ describe('BookmarkDetailComponent', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         provideMockStore({ initialState: {} }),
+        provideNoopAnimations(),
         ...provideTranslateTestingService({
           de: require('./src/assets/i18n/de.json'),
           en: require('./src/assets/i18n/en.json')
